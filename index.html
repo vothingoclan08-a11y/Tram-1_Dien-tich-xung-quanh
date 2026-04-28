@@ -1,0 +1,466 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Trạm 1: Bí Mật Lớp Vỏ Hộp</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800&display=swap');
+        body { font-family: 'Nunito', sans-serif; background-color: #f0f4f8; }
+        .gradient-text { background-clip: text; -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+        
+        /* Draggable Styles */
+        .draggable-chip { user-select: none; transition: transform 0.1s; }
+        .draggable-chip:active { transform: scale(0.95); }
+        .dropzone { min-width: 100px; transition: all 0.3s ease; }
+        
+        /* Animation cho Nút Kiểm tra */
+        @keyframes pulse-green {
+            0% { box-shadow: 0 0 0 0 rgba(16, 185, 129, 0.7); }
+            70% { box-shadow: 0 0 0 10px rgba(16, 185, 129, 0); }
+            100% { box-shadow: 0 0 0 0 rgba(16, 185, 129, 0); }
+        }
+        .btn-check:hover { animation: pulse-green 1.5s infinite; }
+        
+        /* Trạng thái khóa (sau khi làm đúng) */
+        .locked { pointer-events: none; opacity: 0.8; }
+    </style>
+</head>
+<body class="text-slate-800 min-h-screen pb-12">
+
+    <!-- Header -->
+    <header class="bg-white shadow-md sticky top-0 z-50">
+        <div class="max-w-4xl mx-auto px-4 py-3 flex items-center gap-4 justify-center">
+            <div class="bg-rose-500 text-white w-10 h-10 rounded-lg flex items-center justify-center text-xl shadow-md">
+                <i class="fa-solid fa-rocket"></i>
+            </div>
+            <div>
+                <h1 class="text-2xl font-black text-slate-800 tracking-tight">TRẠM 1: BÍ MẬT LỚP VỎ HỘP</h1>
+                <p class="text-sm text-slate-500 font-bold">Nhiệm vụ: Đi tìm công thức Diện tích xung quanh</p>
+            </div>
+        </div>
+    </header>
+
+    <main class="max-w-4xl mx-auto px-4 mt-8">
+        <div class="bg-white rounded-3xl shadow-xl overflow-hidden border border-rose-100">
+            
+            <div class="p-6 md:p-8">
+                <!-- Phân vai -->
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-4 mb-8">
+                    <div class="bg-sky-50 border-2 border-sky-300 rounded-2xl p-4 flex items-center gap-4">
+                        <div class="bg-sky-500 text-white w-12 h-12 rounded-full flex items-center justify-center text-2xl shadow-md">
+                            <i class="fa-solid fa-computer-mouse"></i>
+                        </div>
+                        <div>
+                            <h3 class="font-bold text-sky-800 text-lg">KỸ SƯ 1 (Thao tác)</h3>
+                            <p class="text-sky-600 font-medium">Cầm chuột & Kéo GeoGebra</p>
+                        </div>
+                    </div>
+                    <div class="bg-emerald-50 border-2 border-emerald-300 rounded-2xl p-4 flex items-center gap-4">
+                        <div class="bg-emerald-500 text-white w-12 h-12 rounded-full flex items-center justify-center text-2xl shadow-md">
+                            <i class="fa-regular fa-hand-pointer"></i>
+                        </div>
+                        <div>
+                            <h3 class="font-bold text-emerald-800 text-lg">KỸ SƯ 2 (Giải mã)</h3>
+                            <p class="text-emerald-600 font-medium">Kéo thả từ khóa & Kiểm tra</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- GeoGebra -->
+                <div class="text-center mb-6">
+                    <span class="inline-block bg-amber-100 text-amber-800 font-bold px-6 py-2 rounded-full border border-amber-300 shadow-sm">
+                        <i class="fa-solid fa-bullseye mr-2 text-amber-600"></i> HÀNH ĐỘNG: Kéo thanh trượt "CREATE NET" để trải phẳng chiếc hộp!
+                    </span>
+                </div>
+                <div class="bg-slate-100 p-2 rounded-2xl shadow-inner mb-8">
+                    <div class="relative w-full overflow-hidden" style="padding-top: 56.25%;"> 
+                        <iframe class="absolute top-0 left-0 w-full h-full rounded-xl" src="https://www.geogebra.org/material/iframe/id/e8ybpsy3/border/888888/sfsb/true/smb/false/stb/false/stbh/false/ai/false/asb/false/sri/false/rc/false/ld/false/sdz/false/ctl/false" title="Trải phẳng hình hộp" allowfullscreen></iframe>
+                    </div>
+                </div>
+
+                <div class="text-center mb-8 border-b-2 border-slate-200 pb-4">
+                    <h3 class="text-2xl font-black text-orange-600"><i class="fa-solid fa-bolt text-yellow-500 mr-2"></i> 3 BƯỚC GIẢI MÃ SIÊU TỐC</h3>
+                    <p class="text-slate-500 italic mt-2">Nhấp chọn (hoặc kéo thả) từ khóa vào ô trống. Sắp xếp tùy ý miễn sao biểu thức đúng logic Toán học!</p>
+                </div>
+
+                <!-- ================= BƯỚC 1 ================= -->
+                <div id="section-step1" class="mb-12 bg-orange-50 border-2 border-orange-200 rounded-2xl p-6 shadow-sm relative transition-all">
+                    <div class="absolute -top-4 left-6 bg-orange-500 text-white px-4 py-1 rounded-full font-bold shadow-md">BƯỚC 1: Tính diện tích 4 "bức tường"</div>
+                    <p class="mt-4 mb-4 text-slate-700">Chiếc hộp có 2 bức tường dựng trên <em>Chiều Dài</em> đáy, và 2 bức tường dựng trên <em>Chiều Rộng</em> đáy. Diện tích của cả 4 bức tường cộng lại là:</p>
+                    
+                    <!-- Kho từ khóa Bước 1 -->
+                    <div class="bg-white p-3 rounded-xl shadow-sm border border-orange-200 mb-6 flex flex-wrap justify-center gap-3">
+                        <div class="draggable-chip px-4 py-2 bg-slate-100 border-2 border-orange-400 text-orange-700 font-bold rounded-full cursor-grab hover:bg-orange-100 shadow-sm" draggable="true" data-value="Dài" onclick="handleChipClick(this)">Chiều Dài</div>
+                        <div class="draggable-chip px-4 py-2 bg-slate-100 border-2 border-orange-400 text-orange-700 font-bold rounded-full cursor-grab hover:bg-orange-100 shadow-sm" draggable="true" data-value="Rộng" onclick="handleChipClick(this)">Chiều Rộng</div>
+                        <div class="draggable-chip px-4 py-2 bg-slate-100 border-2 border-orange-400 text-orange-700 font-bold rounded-full cursor-grab hover:bg-orange-100 shadow-sm" draggable="true" data-value="Cao" onclick="handleChipClick(this)">Chiều Cao</div>
+                    </div>
+
+                    <!-- Khu vực Drop Bước 1 -->
+                    <div class="bg-white p-5 rounded-xl border border-orange-200 text-center font-mono text-lg font-bold text-slate-700 flex flex-wrap items-center justify-center gap-x-2 gap-y-4 mb-6">
+                        <!-- Cặp 1 -->
+                        <span class="whitespace-nowrap">
+                            ( <span class="dropzone step1-zone inline-flex items-center justify-center h-10 px-3 border-2 border-dashed border-slate-400 bg-slate-50 rounded text-slate-400 font-bold cursor-pointer" data-placeholder="..." onclick="handleDropzoneClick(this)" ondragover="allowDrop(event)" ondrop="handleDrop(event)">...</span>
+                            × 
+                            <span class="dropzone step1-zone inline-flex items-center justify-center h-10 px-3 border-2 border-dashed border-slate-400 bg-slate-50 rounded text-slate-400 font-bold cursor-pointer" data-placeholder="..." onclick="handleDropzoneClick(this)" ondragover="allowDrop(event)" ondrop="handleDrop(event)">...</span> )
+                        </span>
+                        <span class="text-orange-500">+</span>
+                        <!-- Cặp 2 -->
+                        <span class="whitespace-nowrap">
+                            ( <span class="dropzone step1-zone inline-flex items-center justify-center h-10 px-3 border-2 border-dashed border-slate-400 bg-slate-50 rounded text-slate-400 font-bold cursor-pointer" data-placeholder="..." onclick="handleDropzoneClick(this)" ondragover="allowDrop(event)" ondrop="handleDrop(event)">...</span>
+                            × 
+                            <span class="dropzone step1-zone inline-flex items-center justify-center h-10 px-3 border-2 border-dashed border-slate-400 bg-slate-50 rounded text-slate-400 font-bold cursor-pointer" data-placeholder="..." onclick="handleDropzoneClick(this)" ondragover="allowDrop(event)" ondrop="handleDrop(event)">...</span> )
+                        </span>
+                        <span class="text-orange-500">+</span>
+                        <!-- Cặp 3 -->
+                        <span class="whitespace-nowrap">
+                            ( <span class="dropzone step1-zone inline-flex items-center justify-center h-10 px-3 border-2 border-dashed border-slate-400 bg-slate-50 rounded text-slate-400 font-bold cursor-pointer" data-placeholder="..." onclick="handleDropzoneClick(this)" ondragover="allowDrop(event)" ondrop="handleDrop(event)">...</span>
+                            × 
+                            <span class="dropzone step1-zone inline-flex items-center justify-center h-10 px-3 border-2 border-dashed border-slate-400 bg-slate-50 rounded text-slate-400 font-bold cursor-pointer" data-placeholder="..." onclick="handleDropzoneClick(this)" ondragover="allowDrop(event)" ondrop="handleDrop(event)">...</span> )
+                        </span>
+                        <span class="text-orange-500">+</span>
+                        <!-- Cặp 4 -->
+                        <span class="whitespace-nowrap">
+                            ( <span class="dropzone step1-zone inline-flex items-center justify-center h-10 px-3 border-2 border-dashed border-slate-400 bg-slate-50 rounded text-slate-400 font-bold cursor-pointer" data-placeholder="..." onclick="handleDropzoneClick(this)" ondragover="allowDrop(event)" ondrop="handleDrop(event)">...</span>
+                            × 
+                            <span class="dropzone step1-zone inline-flex items-center justify-center h-10 px-3 border-2 border-dashed border-slate-400 bg-slate-50 rounded text-slate-400 font-bold cursor-pointer" data-placeholder="..." onclick="handleDropzoneClick(this)" ondragover="allowDrop(event)" ondrop="handleDrop(event)">...</span> )
+                        </span>
+                    </div>
+
+                    <!-- Nút Check & Feedback Bước 1 -->
+                    <div class="text-center">
+                        <button onclick="checkStep1()" class="btn-check bg-emerald-500 hover:bg-emerald-600 text-white font-bold py-2 px-8 rounded-full shadow-lg transition-colors duration-300">
+                            <i class="fa-solid fa-check-circle mr-2"></i> Kiểm tra đáp án Bước 1
+                        </button>
+                        <div id="feedback-step1" class="mt-4 font-bold text-lg hidden p-3 rounded-lg"></div>
+                    </div>
+                </div>
+
+                <!-- ================= BƯỚC 2 ================= -->
+                <div id="section-step2" class="mb-12 bg-teal-50 border-2 border-teal-200 rounded-2xl p-6 shadow-sm relative opacity-50 pointer-events-none transition-all">
+                    <div class="absolute -top-4 left-6 bg-teal-500 text-white px-4 py-1 rounded-full font-bold shadow-md">BƯỚC 2: Phép màu "Gom nhóm"</div>
+                    <p class="mt-4 mb-4 text-slate-700">Cả 4 cụm trên đều có chung chữ "Cao". Rút nhân tử chung ra ngoài, ta được:</p>
+                    
+                    <!-- Kho từ khóa Bước 2 -->
+                    <div class="bg-white p-3 rounded-xl shadow-sm border border-teal-200 mb-6 flex flex-wrap justify-center gap-3">
+                        <div class="draggable-chip px-4 py-2 bg-slate-100 border-2 border-teal-400 text-teal-700 font-bold rounded-full cursor-grab hover:bg-teal-100 shadow-sm" draggable="true" data-value="Dài" onclick="handleChipClick(this)">Chiều Dài</div>
+                        <div class="draggable-chip px-4 py-2 bg-slate-100 border-2 border-teal-400 text-teal-700 font-bold rounded-full cursor-grab hover:bg-teal-100 shadow-sm" draggable="true" data-value="Rộng" onclick="handleChipClick(this)">Chiều Rộng</div>
+                        <div class="draggable-chip px-4 py-2 bg-slate-100 border-2 border-teal-400 text-teal-700 font-bold rounded-full cursor-grab hover:bg-teal-100 shadow-sm" draggable="true" data-value="Cao" onclick="handleChipClick(this)">Chiều Cao</div>
+                    </div>
+
+                    <!-- Khu vực Drop Bước 2 -->
+                    <div class="bg-white p-5 rounded-xl border border-teal-200 text-center text-lg font-bold text-slate-700 flex flex-wrap items-center justify-center gap-3 mb-6">
+                        <span class="dropzone step2-zone-out inline-flex items-center justify-center h-10 px-4 border-2 border-dashed border-slate-400 bg-slate-50 rounded text-slate-400 font-bold cursor-pointer" data-placeholder="Nhân tử chung" onclick="handleDropzoneClick(this)" ondragover="allowDrop(event)" ondrop="handleDrop(event)">Nhân tử chung</span>
+                        <span class="text-teal-600 text-2xl">×</span>
+                        <span class="font-mono">
+                            ( 
+                            <span class="dropzone step2-zone-in inline-flex items-center justify-center h-10 px-2 border-2 border-dashed border-slate-400 bg-slate-50 rounded text-slate-400 font-bold cursor-pointer" data-placeholder="..." onclick="handleDropzoneClick(this)" ondragover="allowDrop(event)" ondrop="handleDrop(event)">...</span> + 
+                            <span class="dropzone step2-zone-in inline-flex items-center justify-center h-10 px-2 border-2 border-dashed border-slate-400 bg-slate-50 rounded text-slate-400 font-bold cursor-pointer" data-placeholder="..." onclick="handleDropzoneClick(this)" ondragover="allowDrop(event)" ondrop="handleDrop(event)">...</span> + 
+                            <span class="dropzone step2-zone-in inline-flex items-center justify-center h-10 px-2 border-2 border-dashed border-slate-400 bg-slate-50 rounded text-slate-400 font-bold cursor-pointer" data-placeholder="..." onclick="handleDropzoneClick(this)" ondragover="allowDrop(event)" ondrop="handleDrop(event)">...</span> + 
+                            <span class="dropzone step2-zone-in inline-flex items-center justify-center h-10 px-2 border-2 border-dashed border-slate-400 bg-slate-50 rounded text-slate-400 font-bold cursor-pointer" data-placeholder="..." onclick="handleDropzoneClick(this)" ondragover="allowDrop(event)" ondrop="handleDrop(event)">...</span> 
+                            )
+                        </span>
+                    </div>
+
+                    <!-- Nút Check & Feedback Bước 2 -->
+                    <div class="text-center">
+                        <button onclick="checkStep2()" class="btn-check bg-emerald-500 hover:bg-emerald-600 text-white font-bold py-2 px-8 rounded-full shadow-lg transition-colors duration-300">
+                            <i class="fa-solid fa-check-circle mr-2"></i> Kiểm tra đáp án Bước 2
+                        </button>
+                        <div id="feedback-step2" class="mt-4 font-bold text-lg hidden p-3 rounded-lg"></div>
+                    </div>
+                </div>
+
+                <!-- ================= BƯỚC 3 ================= -->
+                <div id="section-step3" class="bg-amber-50 border-2 border-amber-400 rounded-2xl p-6 shadow-lg relative opacity-50 pointer-events-none transition-all">
+                    <div class="absolute -top-4 left-1/2 transform -translate-x-1/2 bg-amber-500 text-white px-6 py-1 rounded-full font-bold shadow-md">BƯỚC 3: CHỐT CÔNG THỨC</div>
+                    <p class="text-lg text-slate-700 mb-4 mt-4 text-center">Hãy nhìn vào phần trong ngoặc ở Bước 2: <strong>(Dài + Rộng + Dài + Rộng)</strong> chính là tổng 4 cạnh của mặt đáy.<br>
+                    <span class="text-amber-600 italic font-medium"><i class="fa-regular fa-lightbulb"></i> Gợi ý: Tổng các cạnh bao quanh một hình được gọi là gì?</span></p>
+                    
+                    <!-- Kho từ khóa Bước 3 -->
+                    <div class="bg-white p-3 rounded-xl shadow-sm border border-amber-200 mb-6 flex flex-wrap justify-center gap-3">
+                        <div class="draggable-chip px-4 py-2 bg-slate-100 border-2 border-amber-400 text-amber-700 font-bold rounded-full cursor-grab hover:bg-amber-100 shadow-sm" draggable="true" data-value="Dài" onclick="handleChipClick(this)">Chiều Dài</div>
+                        <div class="draggable-chip px-4 py-2 bg-slate-100 border-2 border-amber-400 text-amber-700 font-bold rounded-full cursor-grab hover:bg-amber-100 shadow-sm" draggable="true" data-value="Rộng" onclick="handleChipClick(this)">Chiều Rộng</div>
+                        <div class="draggable-chip px-4 py-2 bg-slate-100 border-2 border-amber-400 text-amber-700 font-bold rounded-full cursor-grab hover:bg-amber-100 shadow-sm" draggable="true" data-value="Cao" onclick="handleChipClick(this)">Chiều Cao</div>
+                        <div class="draggable-chip px-4 py-2 bg-slate-100 border-2 border-amber-400 text-amber-700 font-bold rounded-full cursor-grab hover:bg-amber-100 shadow-sm" draggable="true" data-value="Chuvi" onclick="handleChipClick(this)">Chu vi đáy</div>
+                    </div>
+
+                    <!-- Khu vực Drop Bước 3 -->
+                    <div class="bg-white p-6 rounded-xl border-2 border-dashed border-amber-300 w-full flex flex-col sm:flex-row items-center justify-center gap-4 mb-6">
+                        <span class="text-3xl font-black text-amber-600">S<sub>xq</sub> = </span>
+                        <span class="dropzone step3-zone inline-flex items-center justify-center h-12 px-4 border-2 border-dashed border-slate-400 bg-slate-50 rounded-lg text-slate-400 font-bold cursor-pointer text-lg" data-placeholder="Ô số 1..." onclick="handleDropzoneClick(this)" ondragover="allowDrop(event)" ondrop="handleDrop(event)">Ô số 1...</span>
+                        <span class="text-2xl font-bold text-amber-400">×</span>
+                        <span class="dropzone step3-zone inline-flex items-center justify-center h-12 px-4 border-2 border-dashed border-slate-400 bg-slate-50 rounded-lg text-slate-400 font-bold cursor-pointer text-lg" data-placeholder="Ô số 2..." onclick="handleDropzoneClick(this)" ondragover="allowDrop(event)" ondrop="handleDrop(event)">Ô số 2...</span>
+                    </div>
+
+                    <!-- Nút Check & Feedback Bước 3 -->
+                    <div class="text-center">
+                        <button onclick="checkStep3()" class="btn-check bg-emerald-500 hover:bg-emerald-600 text-white font-bold py-3 px-10 rounded-full shadow-lg transition-colors duration-300 text-lg">
+                            <i class="fa-solid fa-flag-checkered mr-2"></i> Hoàn Thành Công Thức
+                        </button>
+                        <div id="feedback-step3" class="mt-4 font-bold text-xl hidden p-4 rounded-lg"></div>
+                    </div>
+                </div>
+
+                <!-- ================= BƯỚC 4 (MỞ RỘNG) ================= -->
+                <div id="section-step4" class="bg-indigo-50 border-2 border-indigo-400 rounded-2xl p-6 shadow-lg relative opacity-50 pointer-events-none transition-all mt-12">
+                    <div class="absolute -top-4 left-1/2 transform -translate-x-1/2 bg-indigo-500 text-white px-6 py-1 rounded-full font-bold shadow-md whitespace-nowrap">BƯỚC 4: THỬ TÀI KỸ SƯ (VẬN DỤNG NHANH)</div>
+                    <p class="text-lg text-slate-700 mb-4 mt-4 text-center">Hãy cuộn chuột lên mô hình GeoGebra phía trên, điều chỉnh các thanh trượt tạo ra một chiếc hộp có:<br>
+                    <strong class="text-indigo-700 text-xl">Chiều Dài = 4, Chiều Rộng = 3, Chiều Cao = 5</strong></p>
+                    
+                    <div class="bg-white p-6 rounded-xl border border-indigo-200 w-full flex flex-col items-center justify-center gap-4 mb-6 shadow-sm">
+                        <p class="text-slate-600 font-medium italic text-center">Áp dụng công thức vừa chốt ở Bước 3 để tính Diện tích xung quanh của chiếc hộp này:</p>
+                        <div class="flex items-center justify-center gap-3 bg-indigo-50 py-3 px-6 rounded-lg border-2 border-dashed border-indigo-300">
+                            <span class="text-2xl font-black text-indigo-600">S<sub>xq</sub> = </span>
+                            <input type="number" id="input-step4" class="border-b-4 border-indigo-400 focus:border-indigo-600 bg-white rounded outline-none text-center text-2xl font-bold text-indigo-800 w-32 py-1 shadow-inner" placeholder="?">
+                        </div>
+                        <p class="text-sm text-slate-500 mt-2"><i class="fa-solid fa-circle-info text-indigo-400"></i> Sau khi tính xong, em có thể nhìn lên hình trải phẳng trên GeoGebra, đếm số ô vuông của 4 mặt bên để kiểm chứng kết quả nhé!</p>
+                    </div>
+
+                    <!-- Nút Check & Feedback Bước 4 -->
+                    <div class="text-center">
+                        <button onclick="checkStep4()" class="btn-check bg-emerald-500 hover:bg-emerald-600 text-white font-bold py-2 px-8 rounded-full shadow-lg transition-colors duration-300 text-lg">
+                            <i class="fa-solid fa-check-double mr-2"></i> Kiểm tra kết quả
+                        </button>
+                        <div id="feedback-step4" class="mt-4 font-bold text-lg hidden p-3 rounded-lg"></div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </main>
+
+    <!-- Logic Script -->
+    <script>
+        // ================= LOGIC KÉO THẢ & CHỌN =================
+        let selectedChip = null;
+        let selectedValue = null;
+
+        // Xử lý Desktop Drag
+        document.addEventListener('dragstart', e => {
+            if (e.target.classList.contains('draggable-chip')) {
+                e.dataTransfer.setData("text/plain", e.target.dataset.value);
+                e.dataTransfer.setData("label", e.target.innerText);
+                e.target.classList.add("opacity-50");
+            }
+        });
+        document.addEventListener('dragend', e => {
+            if (e.target.classList.contains('draggable-chip')) e.target.classList.remove("opacity-50");
+        });
+
+        function allowDrop(e) {
+            e.preventDefault();
+        }
+
+        function handleDrop(e) {
+            e.preventDefault();
+            const zone = e.currentTarget;
+            const value = e.dataTransfer.getData("text/plain");
+            const label = e.dataTransfer.getData("label");
+            if (value && !zone.closest('.locked')) {
+                fillZone(zone, value, label);
+            }
+        }
+
+        // Xử lý Click (Touch/iPad)
+        function handleChipClick(chip) {
+            // Xóa highlight cũ
+            document.querySelectorAll('.draggable-chip').forEach(c => c.classList.remove('ring-4', 'ring-orange-300', 'scale-110'));
+            
+            selectedChip = chip;
+            selectedValue = chip.dataset.value;
+            chip.classList.add('ring-4', 'ring-orange-300', 'scale-110');
+        }
+
+        function handleDropzoneClick(zone) {
+            if (zone.closest('.locked')) return; // Không cho sửa nếu đã đúng
+
+            if (selectedChip) {
+                fillZone(zone, selectedValue, selectedChip.innerText);
+                // Reset chọn
+                selectedChip.classList.remove('ring-4', 'ring-orange-300', 'scale-110');
+                selectedChip = null;
+                selectedValue = null;
+            } else if (zone.dataset.filled) {
+                // Click vào ô đã điền để xóa
+                zone.innerHTML = zone.dataset.placeholder;
+                zone.classList.remove('border-solid', 'border-sky-500', 'bg-sky-100', 'text-sky-700');
+                zone.classList.add('border-dashed', 'border-slate-400', 'bg-slate-50', 'text-slate-400');
+                delete zone.dataset.filled;
+            }
+        }
+
+        function fillZone(zone, value, label) {
+            zone.innerHTML = label;
+            zone.dataset.filled = value;
+            // Highlight màu xanh dương nhạt báo hiệu đã điền (chưa check)
+            zone.classList.remove('border-dashed', 'border-slate-400', 'bg-slate-50', 'text-slate-400', 'border-red-500', 'bg-red-50');
+            zone.classList.add('border-solid', 'border-sky-500', 'bg-sky-100', 'text-sky-700');
+        }
+
+        // ================= LOGIC KIỂM TRA ĐÁP ÁN (TỰ DO THỨ TỰ) =================
+
+        function showFeedback(step, message, type) {
+            const fb = document.getElementById(`feedback-step${step}`);
+            fb.classList.remove('hidden', 'bg-red-100', 'text-red-700', 'bg-emerald-100', 'text-emerald-700');
+            
+            if (type === 'success') {
+                fb.classList.add('bg-emerald-100', 'text-emerald-700');
+                fb.innerHTML = `<i class="fa-solid fa-circle-check"></i> ${message}`;
+            } else {
+                fb.classList.add('bg-red-100', 'text-red-700');
+                fb.innerHTML = `<i class="fa-solid fa-triangle-exclamation"></i> ${message}`;
+            }
+        }
+
+        function lockZones(selector) {
+            document.querySelectorAll(selector).forEach(z => {
+                z.classList.remove('border-sky-500', 'bg-sky-100', 'text-sky-700');
+                z.classList.add('border-emerald-500', 'bg-emerald-100', 'text-emerald-800');
+            });
+            document.querySelector(selector).closest('.bg-white').classList.add('locked');
+        }
+
+        // Check Bước 1: 4 cụm ( __ x __ ). Yêu cầu: Đủ 8 ô. Có 2 cặp (Dài+Cao) và 2 cặp (Rộng+Cao)
+        function checkStep1() {
+            const zones = document.querySelectorAll('.step1-zone');
+            let allFilled = true;
+            let pairDaiCao = 0;
+            let pairRongCao = 0;
+            let badPair = false;
+
+            for(let i=0; i<8; i+=2) {
+                const z1 = zones[i].dataset.filled;
+                const z2 = zones[i+1].dataset.filled;
+                
+                if (!z1 || !z2) { allFilled = false; break; }
+
+                // Kiểm tra từng ngoặc
+                if ((z1 === 'Dài' && z2 === 'Cao') || (z1 === 'Cao' && z2 === 'Dài')) {
+                    pairDaiCao++;
+                } else if ((z1 === 'Rộng' && z2 === 'Cao') || (z1 === 'Cao' && z2 === 'Rộng')) {
+                    pairRongCao++;
+                } else {
+                    badPair = true; // Bỏ bậy bạ (vd: Dài x Rộng, Dài x Dài)
+                    zones[i].classList.add('border-red-500', 'bg-red-50');
+                    zones[i+1].classList.add('border-red-500', 'bg-red-50');
+                }
+            }
+
+            if (!allFilled) {
+                showFeedback(1, "Vui lòng điền kín tất cả 8 ô trống!", "error");
+                return;
+            }
+
+            if (badPair) {
+                showFeedback(1, "Có cụm trong ngoặc bị sai. Gợi ý: Mỗi bức tường đều phải có Chiều Cao nhân với Dài hoặc Rộng.", "error");
+                return;
+            }
+
+            if (pairDaiCao === 2 && pairRongCao === 2) {
+                showFeedback(1, "Xuất sắc! Các phép tính diện tích đã chính xác.", "success");
+                lockZones('.step1-zone');
+                // Mở khóa Bước 2
+                document.getElementById('section-step2').classList.remove('opacity-50', 'pointer-events-none');
+            } else {
+                showFeedback(1, "Bạn điền chưa đủ 2 mặt Dài và 2 mặt Rộng. Hãy kiểm tra lại!", "error");
+            }
+        }
+
+        // Check Bước 2: Cao x ( __ + __ + __ + __ ). Yêu cầu: Ô ngoài là Cao, 4 ô trong là 2 Dài, 2 Rộng
+        function checkStep2() {
+            const outZone = document.querySelector('.step2-zone-out');
+            const inZones = document.querySelectorAll('.step2-zone-in');
+            
+            const outVal = outZone.dataset.filled;
+            if (!outVal) { showFeedback(2, "Vui lòng điền ô Nhân tử chung!", "error"); return; }
+            
+            let daiCount = 0, rongCount = 0, others = 0;
+            let allInFilled = true;
+            
+            inZones.forEach(z => {
+                const val = z.dataset.filled;
+                if (!val) allInFilled = false;
+                else if (val === 'Dài') daiCount++;
+                else if (val === 'Rộng') rongCount++;
+                else others++;
+            });
+
+            if (!allInFilled) { showFeedback(2, "Vui lòng điền kín các ô trong ngoặc!", "error"); return; }
+
+            let isCorrect = true;
+            let errMsg = "";
+
+            if (outVal !== 'Cao') {
+                isCorrect = false;
+                errMsg += "Nhân tử chung bị sai. ";
+                outZone.classList.add('border-red-500', 'bg-red-50');
+            }
+
+            if (daiCount !== 2 || rongCount !== 2 || others > 0) {
+                isCorrect = false;
+                errMsg += "Phần bên trong ngoặc chưa đúng tỉ lệ (Cần 2 Dài, 2 Rộng).";
+                inZones.forEach(z => z.classList.add('border-red-500', 'bg-red-50'));
+            }
+
+            if (isCorrect) {
+                showFeedback(2, "Quá chuẩn! Bạn đã rút nhân tử chung thành công.", "success");
+                lockZones('.step2-zone-out, .step2-zone-in');
+                // Mở khóa Bước 3
+                document.getElementById('section-step3').classList.remove('opacity-50', 'pointer-events-none');
+            } else {
+                showFeedback(2, errMsg, "error");
+            }
+        }
+
+        // Check Bước 3: Sxq = Chuvi x Cao HOẶC Cao x Chuvi
+        function checkStep3() {
+            const zones = document.querySelectorAll('.step3-zone');
+            const z1 = zones[0].dataset.filled;
+            const z2 = zones[1].dataset.filled;
+
+            if (!z1 || !z2) {
+                showFeedback(3, "Vui lòng kéo 2 mảnh ghép cuối cùng vào ô trống!", "error");
+                return;
+            }
+
+            if ((z1 === 'Chuvi' && z2 === 'Cao') || (z1 === 'Cao' && z2 === 'Chuvi')) {
+                showFeedback(3, "🎉 CHÚC MỪNG! BẠN ĐÃ TÌM RA CÔNG THỨC DIỆN TÍCH XUNG QUANH!", "success");
+                lockZones('.step3-zone');
+                // Mở khóa Bước 4
+                document.getElementById('section-step4').classList.remove('opacity-50', 'pointer-events-none');
+                setTimeout(() => {
+                    document.getElementById('section-step4').scrollIntoView({ behavior: 'smooth', block: 'center' });
+                }, 500);
+            } else {
+                showFeedback(3, "Chưa chính xác. Gợi ý: Cái cụm dài thò lò (Dài+Rộng+Dài+Rộng) gọi là gì?", "error");
+                zones[0].classList.add('border-red-500', 'bg-red-50');
+                zones[1].classList.add('border-red-500', 'bg-red-50');
+            }
+        }
+
+        // Check Bước 4 (Mở rộng)
+        function checkStep4() {
+            const inputEl = document.getElementById('input-step4');
+            const inputVal = inputEl.value;
+
+            if (!inputVal) {
+                showFeedback(4, "Em chưa nhập kết quả tính toán kìa!", "error");
+                return;
+            }
+
+            // Dài=4, Rộng=3, Cao=5 -> C_đáy = (4+3)*2 = 14 -> Sxq = 14 * 5 = 70
+            if (parseInt(inputVal) === 70) {
+                showFeedback(4, "Tuyệt vời! Em đã biết vận dụng công thức cực kỳ chính xác. Hãy đếm số ô vuông trên mô hình GeoGebra để thấy Toán học không bao giờ nói dối nhé!", "success");
+                inputEl.disabled = true;
+                inputEl.classList.add('bg-slate-100', 'cursor-not-allowed');
+                document.getElementById('section-step4').classList.add('locked');
+            } else {
+                showFeedback(4, "Chưa đúng rồi. Tính nháp lại cùng cô nhé: Chu vi đáy = (4+3)×2. Xong lấy kết quả đó nhân với Cao (5) xem ra bao nhiêu?", "error");
+            }
+        }
+    </script>
+</body>
+</html>
